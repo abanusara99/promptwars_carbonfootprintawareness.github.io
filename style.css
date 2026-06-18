@@ -89,7 +89,7 @@ body {
     box-shadow: var(--shadow-premium);
     overflow: hidden;
     margin: 0 auto;
-    max-width: 680px; /* Form specifically centered and max width */
+    max-width: 1100px; /* Widened to support two-column form layout */
     animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -154,13 +154,29 @@ body {
     margin-bottom: 30px;
 }
 
+/* --- Two-Column Form Grid (Calculator & Tracker) --- */
+.form-columns-container,
+.tracker-columns-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.form-column,
+.tracker-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
 /* --- Form Fields & Sections --- */
 .form-section {
     background-color: #fcfdfc;
     border: 1px solid #e2ebd5;
     border-radius: 16px;
     padding: 24px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     transition: all 0.3s ease;
 }
 
@@ -170,8 +186,8 @@ body {
     border-color: rgba(46, 125, 50, 0.25);
 }
 
-.form-section:last-of-type {
-    margin-bottom: 20px;
+.form-section:last-child {
+    margin-bottom: 0;
 }
 
 .step-title {
@@ -855,6 +871,16 @@ input[type="range"]::-moz-range-thumb:hover {
     .charts-container {
         grid-template-columns: 1fr;
         gap: 25px;
+    }
+
+    .form-columns-container,
+    .tracker-columns-container {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-section:last-child {
+        margin-bottom: 0;
     }
 }
 
